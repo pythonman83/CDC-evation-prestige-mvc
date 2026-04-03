@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Cahier des charges détaillé pour le projet Évasion Prestige Draguignan, une application web de réservation de voyages de luxe. Spécifications techniques, architecture MVC, base de données MySQL, API RESTful, fonctionnalités front-office et back-office, exigences de sécurité et d'accessibilité.">
+<meta name="keywords" content="Cahier des charges, Évasion Prestige Draguignan, MVC, PHP, PDO, MySQL, API RESTful, Front-Office, Back-Office, Authentification, Panier, Programme de fidélité, Charte graphique, Sécurité, Accessibilité">
+<meta name="author" content="Jean-Claude Lugo, formateur DWWM · MODE 83 Draguignan">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Cahier des Charges — Évasion Prestige Draguignan · MVC PHP/PDO">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+
+
+<!-- Favicon principal -->
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+
+<!-- Version haute résolution -->
+<link rel="icon" type="image/png" sizes="192x192" href="./images/favicon-192x192.png">
+
+<!-- Option WebP moderne -->
+<link rel="icon" type="image/webp" href="./images/favicon.webp">
+
+<!-- Compatibilité Apple -->
+<link rel="apple-touch-icon" sizes="180x180" href="./images/apple-touch-icon.png">
+
+
+
+<title>Cahier des charges — Évasion Prestige Draguignan · MVC PHP/PDO</title>
+
+<link rel="stylesheet" href="css/styles.css">
+<style>
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ===========================================================
+     NAVIGATION LATÉRALE — TABLE DES MATIÈRES
+============================================================ -->
+<nav class="side-nav" aria-label="Table des matières">
+  <div class="side-nav-brand">
+    <h2>ÉVASION <span>PRESTIGE</span></h2>
+    <p>Cahier des charges</p>
+  </div>
+
+  <div class="nav-section-title">Présentation</div>
+  <a href="#cover" class="nav-link-item"><i class="bi bi-bookmark-star"></i>Page de couverture</a>
+  <a href="#introduction" class="nav-link-item"><i class="bi bi-journal-text"></i>Introduction</a>
+  <a href="#contexte" class="nav-link-item"><i class="bi bi-info-circle"></i>Contexte du projet</a>
+
+  <div class="nav-section-title">Spécifications</div>
+  <a href="#architecture" class="nav-link-item"><i class="bi bi-diagram-3"></i>Architecture MVC</a>
+  <a href="#arborescence" class="nav-link-item"><i class="bi bi-folder2-open"></i>Arborescence des fichiers</a>
+  <a href="#bdd" class="nav-link-item"><i class="bi bi-database"></i>Base de données</a>
+  <a href="#api" class="nav-link-item"><i class="bi bi-plug"></i>API RESTful (34 actions)</a>
+
+  <div class="nav-section-title">Fonctionnalités</div>
+  <a href="#front-office" class="nav-link-item"><i class="bi bi-shop"></i>Front-Office client</a>
+  <a href="#back-office" class="nav-link-item"><i class="bi bi-shield-lock"></i>Back-Office admin</a>
+  <a href="#auth" class="nav-link-item"><i class="bi bi-person-lock"></i>Authentification</a>
+  <a href="#panier" class="nav-link-item"><i class="bi bi-bag"></i>Panier & Commandes</a>
+  <a href="#fidelite" class="nav-link-item"><i class="bi bi-award"></i>Programme de fidélité</a>
+
+  <div class="nav-section-title">Exigences</div>
+  <a href="#design" class="nav-link-item"><i class="bi bi-palette"></i>Charte graphique</a>
+  <a href="#securite" class="nav-link-item"><i class="bi bi-shield-check"></i>Sécurité</a>
+  <a href="#accessibilite" class="nav-link-item"><i class="bi bi-universal-access"></i>Accessibilité</a>
+  <a href="#contraintes" class="nav-link-item"><i class="bi bi-exclamation-triangle"></i>Contraintes</a>
+  <a href="#livrables" class="nav-link-item"><i class="bi bi-box-seam"></i>Livrables attendus</a>
+
+  <div class="nav-section-title">Annexes</div>
+  <a href="#installation" class="nav-link-item"><i class="bi bi-gear"></i>Installation XAMPP</a>
+  <a href="#conclusion" class="nav-link-item"><i class="bi bi-star"></i>Conclusion</a>
+</nav>
+<!-- ===========================================================
+     NAVIGATION LATÉRALE — TABLE DES MATIÈRES
+============================================================ -->
+
+
+
+
+
+<!-- ============================================================
+     CONTENU PRINCIPAL
+============================================================ -->
+<main class="main-content">
+
+<!-- ============================================================
+     COUVERTURE
+============================================================ -->
+<section id="cover" class="hero-cover">
+  <div class="hero-decoration"></div>
+  <div class="hero-decoration"></div>
+  <div class="hero-decoration"></div>
+
+  <div class="hero-inner">
+    <div class="hero-logo-wrap">
+      <div class="hero-logo-ring-outer"></div>
+      <div class="hero-logo-ring"></div>
+      <img src="images/favicon.png" alt="Logo Évasion Prestige Draguignan — Cahier des Charges" class="hero-logo-img" width="200" height="200" />
+      <div class="hero-logo-shine"></div>
+    </div>
+    <div class="hero-badge"><i class="bi bi-mortarboard"></i> Formation DWWM · Titre Niveau 5</div>
+    <h1 class="hero-title">Cahier des <em>charges</em></h1>
+    <p class="hero-subtitle">
+      Application web « Évasion Prestige Draguignan »<br>
+      Architecture MVC · PHP 8 · PDO / MySQL · API RESTful
+    </p>
+    <div class="hero-divider"></div>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <div class="hero-meta-value">8</div>
+        <div class="hero-meta-label">Tables MySQL</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-value">34</div>
+        <div class="hero-meta-label">Actions API</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-value">6</div>
+        <div class="hero-meta-label">Modèles MVC</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-value">14</div>
+        <div class="hero-meta-label">Offres de voyage</div>
+      </div>
+    </div>
+
+    <div style="margin-top:3rem;font-size:1rem;color:var(--silver)">
+      <strong style="color:var(--gold);font-family:var(--font-display)">MODE 83</strong> — Centre de formation du numérique et des innovations · Draguignan<br>
+      Année 2026 – 2027
+    </div>
+  </div>
+</section>
+<!-- ============================================================
+     COUVERTURE
+============================================================ -->
+
+
+
+
+<!-- ============================================================
+     SECTION 1 : INTRODUCTION
+============================================================ -->
+<section id="introduction" class="cdc-section" style="position:relative">
+  <span class="section-number" aria-hidden="true">01</span>
+  <div class="section-container">
+    <p class="section-eyebrow"><i class="bi bi-journal-text"></i> Section 01</p>
+    <h2 class="section-title">Introduction</h2>
+    <div class="gold-line"></div>
+
+    <div style="font-family:var(--font-serif);font-size:1.3rem;color:var(--ivory);line-height:2;max-width:850px">
+      <p>
+        Chers stagiaires de la formation <strong style="color:var(--gold)">Développeur Web et Web Mobile (DWWM)</strong>,
+      </p>
+      <p class="mt-2">
+        Vous avez déjà franchi une étape majeure dans votre parcours de formation : la réalisation complète de l'application
+        <strong style="color:var(--gold)">« Évasion Prestige Draguignan »</strong> côté <em>front-end</em>, en utilisant
+        <strong>HTML5 sémantique</strong>, <strong>CSS3</strong>, <strong>Bootstrap 5.3.0</strong> et
+        <strong>JavaScript interactif</strong> avec persistance des données en <strong>LocalStorage</strong> et manipulation dynamique du <strong>DOM</strong>.
+      </p>
+      <p class="mt-2">
+        Vous avez prouvé votre capacité à construire une interface utilisateur complète, responsive, accessible et visuellement
+        aboutie — fidèle aux standards du monde professionnel. <br> Ce travail constitue le socle indispensable sur lequel repose
+        la prochaine phase de votre montée en compétences.
+      </p>
+      <p class="mt-2">
+        Ce <strong style="color:var(--gold)">cahier des charges</strong> vous présente le défi suivant : transformer votre application front-end en une
+        <strong>application web full-stack</strong> reposant sur l'architecture <strong style="color:var(--accent-blue)">MVC (Modèle-Vue-Contrôleur)</strong>,
+        pilotée par un back-end <strong style="color:var(--accent-blue)">PHP 8</strong> avec accès aux données via
+        <strong style="color:var(--accent-blue)">PDO / MySQL (InnoDB)</strong>, et une communication entre le front et le back assurée par
+        une <strong style="color:var(--accent-blue)">API RESTful en JSON</strong>.
+      </p>
+      <p class="mt-2">
+        L'objectif pédagogique est clair : vous amener à maîtriser les compétences attendues pour l'obtention du
+        <strong style="color:var(--gold)">Titre Professionnel DWWM de niveau 5</strong> (équivalent Bac+2), délivré par le Ministère du Travail. <br>
+        Ce projet couvre les deux activités types du référentiel :
+      </p>
+    </div>
+
+    <div class="card-grid card-grid-2 mt-4">
+      <div class="cdc-card">
+        <div class="card-icon gold"><i class="bi bi-code-slash"></i></div>
+        <div class="card-title">CCP 1 — Développer la partie front-end</div>
+        <div class="card-text">
+          Maquetter une application, réaliser une interface utilisateur web statique et adaptable,
+          développer une interface utilisateur web dynamique, réaliser une interface utilisateur avec
+          une solution de gestion de contenu ou e-commerce.
+        </div>
+      </div>
+      <div class="cdc-card">
+        <div class="card-icon blue"><i class="bi bi-server"></i></div>
+        <div class="card-title">CCP 2 — Développer la partie back-end</div>
+        <div class="card-text">
+          Créer une base de données, développer les composants d'accès aux données, développer la
+          partie back-end d'une application web ou web mobile, élaborer et mettre en œuvre des
+          composants dans une application de gestion de contenu ou e-commerce.
+        </div>
+      </div>
+    </div>
+
+    <div class="alert-box important mt-4" style="font-size: 1rem;">
+      <strong><i class="bi bi-lightbulb me-1"></i> Philosophie du projet</strong>
+      
+      Vous partez de zéro <br> — aucune ligne de code ne vous est fournie. <br> Ce cahier des charges est votre unique guide. <br>  
+      Il décrit ce que l'application doit faire, pas comment la coder. <br> 
+      À vous de concevoir, coder, tester et documenter chaque fichier, chaque fonction, chaque requête SQL. <br>
+      C'est cette autonomie qui démontre votre compétence de développeur.
+      
+    </div>
+  </div>
+</section>
+<!-- ============================================================
+     SECTION 1 : INTRODUCTION
+============================================================ -->
+
+
+
+
+<!-- ============================================================
+     SECTION 2 : CONTEXTE DU PROJET
+============================================================ -->
+<section id="contexte" class="cdc-section" style="position:relative">
+  <span class="section-number" aria-hidden="true">02</span>
+  <div class="section-container">
+    <p class="section-eyebrow"><i class="bi bi-info-circle"></i> Section 02</p>
+    <h2 class="section-title">Contexte du <em>projet</em></h2>
+    <div class="gold-line"></div>
+    <p class="section-intro">
+      L'agence de voyage de luxe « Évasion Prestige Draguignan » souhaite moderniser son site vitrine
+      en une application web dynamique avec gestion des données côté serveur.
+    </p>
+
+    <div class="card-grid card-grid-3">
+      <div class="cdc-card">
+        <div class="card-icon gold"><i class="bi bi-building"></i></div>
+        <div class="card-title">Le client</div>
+        <div class="card-text">
+          Évasion Prestige Draguignan <br> — agence de voyage haut de gamme proposant des séjours sur-mesure,
+          des expériences VIP, du bien-être et des formules exclusives. <br> Basée à Draguignan (Var, 83).
+        </div>
+      </div>
+      <div class="cdc-card">
+        <div class="card-icon blue"><i class="bi bi-bullseye"></i></div>
+        <div class="card-title">L'objectif</div>
+        <div class="card-text">
+          Migrer l'application front-end existante (HTML/CSS/JS/LocalStorage) vers une architecture MVC complète
+          avec PHP 8 / PDO / MySQL, en conservant le design et toutes les fonctionnalités à l'identique. <br>
+          Zéro localStorage <br> — tout passe par le serveur.
+        </div>
+      </div>
+      <div class="cdc-card">
+        <div class="card-icon green"><i class="bi bi-people"></i></div>
+        <div class="card-title">La cible</div>
+        <div class="card-text">
+          Voyageurs exigeants recherchant des prestations de luxe. <br> L'interface doit inspirer confiance,
+          raffinement et exclusivité. <br> Le back-office permet à l'administrateur de gérer l'ensemble
+          du catalogue et des membres.
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--font-display);color:var(--ivory);font-size:1.15rem;margin-top:2.5rem;margin-bottom:1rem">
+      Technologies imposées
+    </h3>
+
+    <table class="recap-table">
+      <thead>
+        <tr>
+          <th>Couche</th>
+          <th>Technologies</th>
+          <th>Détails</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="fw-700 text-gold">Front-end</td>
+          <td><a href="https://www.lereacteur.io/lp/apprendre-a-coder-gratuitement/" target="_blank" rel="noopener noreferrer">HTML5, CSS3, Bootstrap 5.3.0, JavaScript ES6+</a></td>
+          <td>Sémantique, responsive, WAI-ARIA, animations CSS</td>
+        </tr>
+        <tr>
+          <td class="fw-700 text-gold">Back-end</td>
+          <td><a href="https://grafikart.fr/tutoriels/closure-php-1148" target="_blank" rel="noopener noreferrer">PHP 8.x</a></td>
+          <td>Architecture MVC stricte, API RESTful JSON</td>
+        </tr>
+        <tr>
+          <td class="fw-700 text-gold">Base de données</td>
+          <td><a href="https://grafikart.fr/tutoriels/mysql-1149" target="_blank" rel="noopener noreferrer">MySQL 8.x (InnoDB)</a></td>
+          <td>PDO avec requêtes préparées sécurisées</td>
+        </tr>
+        <tr>
+          <td class="fw-700 text-gold">Serveur local</td>
+          <td><a href="https://www.apachefriends.org/fr/index.html" target="_blank" rel="noopener noreferrer">XAMPP (Apache + MySQL)</a></td>
+          <td>Port 90 (ou configurable)</td>
+        </tr>
+        <tr>
+          <td class="fw-700 text-gold">Typographies</td>
+          <td><a href="https://developers.google.com/fonts/docs/getting_started?hl=fr" target="_blank" rel="noopener noreferrer">Google Fonts</a></td>
+          <td>Playfair Display, Cormorant Garamond, DM Sans</td>
+        </tr>
+        <tr>
+          <td class="fw-700 text-gold">Icônes</td>
+          <td><a href="https://icons.getbootstrap.com/" target="_blank" rel="noopener noreferrer">Bootstrap Icons</a></td>
+          <td>CDN Cloudflare (v1.11.3 ou supérieur)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<!-- ============================================================
+     SECTION 2 : CONTEXTE DU PROJET
+============================================================ -->
+
+
+
+
+<!-- ============================================================
+     SECTION 3 : ARCHITECTURE MVC
+============================================================ -->
+<section id="architecture" class="cdc-section" style="position:relative">
+  <span class="section-number" aria-hidden="true">03</span>
+  <div class="section-container">
+    <p class="section-eyebrow"><i class="bi bi-diagram-3"></i> Section 03</p>
+    <h2 class="section-title">Architecture <em>MVC</em></h2>
+    <div class="gold-line"></div>
+    <p class="section-intro">
+      L'application suit le patron de conception Modèle-Vue-Contrôleur. <br> Chaque requête du navigateur
+      transite par un point d'entrée unique (index.php) puis est routée vers le contrôleur approprié.
+    </p>
+
+    <div class="archi-flow">
+      <div class="archi-box client">
+        <i class="bi bi-browser-chrome"></i><br>
+        <strong>Navigateur</strong>
+        <small>fetch() / JSON</small>
+      </div>
+      <span class="archi-arrow">→</span>
+      <div class="archi-box router">
+        <i class="bi bi-signpost-split"></i><br>
+        <strong>index.php</strong>
+        <small>Point d'entrée</small>
+      </div>
+      <span class="archi-arrow">→</span>
+      <div class="archi-box router">
+        <i class="bi bi-arrow-left-right"></i><br>
+        <strong>Router</strong>
+        <small>routes/router.php</small>
+      </div>
+      <span class="archi-arrow">→</span>
+      <div class="archi-box controller">
+        <i class="bi bi-cpu"></i><br>
+        <strong>Controller</strong>
+        <small>ApiController.php</small>
+      </div>
+      <span class="archi-arrow">→</span>
+      <div class="archi-box model">
+        <i class="bi bi-box"></i><br>
+        <strong>Models</strong>
+        <small>6 fichiers PHP</small>
+      </div>
+      <span class="archi-arrow">→</span>
+      <div class="archi-box db">
+        <i class="bi bi-database"></i><br>
+        <strong>MySQL</strong>
+        <small>InnoDB · 8 tables</small>
+      </div>
+    </div>
+
+    <div class="card-grid card-grid-3 mt-4">
+      <div class="cdc-card">
+        <div class="card-icon green"><i class="bi bi-box"></i></div>
+        <div class="card-title">Modèle (Model)</div>
+        <div class="card-text">
+          Contient la logique métier et les requêtes SQL (PDO). <br> Un fichier par entité :
+          <span class="text-mono fs-sm">Product.php</span>,
+          <span class="text-mono fs-sm">User.php</span>,
+          <span class="text-mono fs-sm">Cart.php</span>,
+          <span class="text-mono fs-sm">Wishlist.php</span>,
+          <span class="text-mono fs-sm">Order.php</span>,
+          <span class="text-mono fs-sm">Newsletter.php</span>.
+        </div>
+      </div>
+      <div class="cdc-card">
+        <div class="card-icon gold"><i class="bi bi-eye"></i></div>
+        <div class="card-title">Vue (View)</div>
+        <div class="card-text">
+          Fichier <span class="text-mono fs-sm">layout.php</span> : <br> le HTML complet de la page <br>
+          (header, sections, modales, footer). <br> Utilise Bootstrap 5.3.0. <br>
+          Le JavaScript communique avec le back via <span class="text-mono fs-sm">fetch()</span>.
+        </div>
+      </div>
+      <div class="cdc-card">
+        <div class="card-icon blue"><i class="bi bi-cpu"></i></div>
+        <div class="card-title">Contrôleur (Controller)</div>
+        <div class="card-text">
+          <span class="text-mono fs-sm">ApiController.php</span> : <br> reçoit les requêtes API, appelle
+          les fonctions des modèles, retourne les réponses JSON. <br> Un <span class="text-mono fs-sm">switch</span>
+          sur le paramètre <span class="text-mono fs-sm">action</span> route vers le bon traitement.
+        </div>
+      </div>
+    </div>
+
+    <div class="alert-box info mt-3">
+      <strong><i class="bi bi-info-circle me-1"></i> Principe clé : <br> Single Page Application (SPA-like)</strong>
+      L'application fonctionne sur une seule page HTML. <br> Toutes les interactions (ajout au panier, connexion, commande…) <br>
+      sont gérées en JavaScript via des appels <span class="text-mono">fetch()</span> vers l'API PHP, sans rechargement de page. <br>
+      Les réponses JSON mettent à jour dynamiquement le DOM.
+    </div>
+  </div>
+</section>
+<!-- ============================================================
+     SECTION 3 : ARCHITECTURE MVC
+============================================================ -->
+
+
+
+
+<!-- ============================================================
+     SECTION 4 : ARBORESCENCE DES FICHIERS
+============================================================ -->
+<section id="arborescence" class="cdc-section" style="position:relative">
+  <span class="section-number" aria-hidden="true">04</span>
+  <div class="section-container">
+    <p class="section-eyebrow"><i class="bi bi-folder2-open"></i> Section 04</p>
+    <h2 class="section-title">Arborescence des <em>fichiers</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="code-block">
+      <pre>
+      <span class="code-lang">Structure</span>
+<span class="folder">evasion-prestige-mvc/</span>
+├── <span class="folder">config/</span>
+│   ├── <span class="file">database.php</span>          <span class="arrow">←</span> <span class="comment">Connexion PDO MySQL (Singleton)</span>
+│   └── <span class="file">evasion_prestige.sql</span>  <span class="arrow">←</span> <span class="comment">Script SQL complet (8 tables + données)</span>
+│
+├── <span class="folder">controllers/</span>
+│   └── <span class="file">ApiController.php</span>     <span class="arrow">←</span> <span class="comment">Contrôleur API (34 actions)</span>
+│
+├── <span class="folder">models/</span>
+│   ├── <span class="file">Product.php</span>           <span class="arrow">←</span> <span class="comment">CRUD produits / offres</span>
+│   ├── <span class="file">User.php</span>              <span class="arrow">←</span> <span class="comment">Authentification + gestion membres</span>
+│   ├── <span class="file">Cart.php</span>              <span class="arrow">←</span> <span class="comment">Panier BDD (session + user)</span>
+│   ├── <span class="file">Wishlist.php</span>          <span class="arrow">←</span> <span class="comment">Favoris BDD (session + user)</span>
+│   ├── <span class="file">Order.php</span>             <span class="arrow">←</span> <span class="comment">Commandes + items</span>
+│   └── <span class="file">Newsletter.php</span>        <span class="arrow">←</span> <span class="comment">Abonnés newsletter</span>
+│
+├── <span class="folder">views/</span>
+│   └── <span class="file">layout.php</span>            <span class="arrow">←</span> <span class="comment">Vue principale (HTML complet)</span>
+│
+├── <span class="folder">public/</span>
+│   ├── <span class="folder">css/</span>
+│   │   └── <span class="file">styles.css</span>        <span class="arrow">←</span> <span class="comment">Feuille de styles complète</span>
+│   ├── <span class="folder">js/</span>
+│   │   └── <span class="file">script.js</span>         <span class="arrow">←</span> <span class="comment">JavaScript (fetch API, DOM)</span>
+│   └── <span class="folder">images/</span>              <span class="arrow">←</span> <span class="comment">Images des offres + favicon</span>
+│
+├── <span class="folder">routes/</span>
+│   └── <span class="file">router.php</span>            <span class="arrow">←</span> <span class="comment">Routeur MVC</span>
+│
+├── <span class="folder">tests/</span>
+│   └── <span class="file">index.php</span>             <span class="arrow">←</span> <span class="comment">Tests unitaires</span>
+│
+├── <span class="file">index.php</span>                 <span class="arrow">←</span> <span class="comment">Point d'entrée unique</span>
+└── <span class="file">test.php</span>                  <span class="arrow">←</span> <span class="comment">Tests PDO + routing + BDD</span>
+   </pre> 
+</div>
+
+    <div class="alert-box warning">
+      <strong><i class="bi bi-exclamation-triangle me-1"></i>  Règle impérative</strong>
+      Cette arborescence est obligatoire. <br> Chaque fichier doit être placé dans le dossier
+      correspondant. <br> Le projet doit fonctionner quel que soit le nom du dossier racine — utilisez des
+      chemins dynamiques avec <span class="text-mono">$_SERVER['SCRIPT_NAME']</span> ou une variable <span class="text-mono">$base</span>.
+    </div>
+  </div>
+</section>
+<!-- ============================================================
+     SECTION 4 : ARBORESCENCE DES FICHIERS
+============================================================ -->
+
+
+
+
+<!-- ============================================================
+     SECTION 5 : BASE DE DONNÉES
+============================================================ -->
+<section id="bdd" class="cdc-section" style="position:relative">
+  <span class="section-number" aria-hidden="true">05</span>
+  <div class="section-container">
+    <p class="section-eyebrow"><i class="bi bi-database"></i> Section 05</p>
+    <h2 class="section-title">Base de <em>données</em></h2>
+    <div class="gold-line"></div>
+    <p class="section-intro">
+      La base de données <span class="text-mono">evasion_prestige</span> utilise le moteur InnoDB
+      avec l'encodage UTF-8 (utf8mb4_unicode_ci). <br> Elle comporte 8 tables liées par des clés étrangères
+      avec contraintes d'intégrité référentielle.
+    </p>
+
+    <!-- TABLE: products -->
+    <table class="db-table">
+      <caption>
+        <span class="table-icon"><i class="bi bi-table"></i></span> products
+        <span class="table-engine">ENGINE=InnoDB</span>
+      </caption>
+      <thead>
+        <tr><th>Colonne</th><th>Type</th><th>Contraintes</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="pk-icon"><i class="bi bi-key"></i></span> id</td><td><span class="type-badge type-int">INT</span></td><td>PRIMARY KEY, AUTO_INCREMENT</td><td>Identifiant unique de l'offre</td></tr>
+        <tr><td>brand</td><td><span class="type-badge type-varchar">VARCHAR(100)</span></td><td>NOT NULL, DEFAULT 'Évasion Prestige'</td><td>Marque / éditeur</td></tr>
+        <tr><td>name</td><td><span class="type-badge type-varchar">VARCHAR(200)</span></td><td>NOT NULL</td><td>Nom de l'offre de voyage</td></tr>
+        <tr><td>ref_code</td><td><span class="type-badge type-varchar">VARCHAR(50)</span></td><td>NOT NULL</td><td>Code référence (ex : EP-SEJ-001)</td></tr>
+        <tr><td>price</td><td><span class="type-badge type-decimal">DECIMAL(10,2)</span></td><td>NOT NULL, DEFAULT 0</td>
+          <td>Prix en euros (10 = 👉 nombre total de chiffres autorisés (avant + après la virgule), 2 = 👉 nombre de chiffres après la virgule)</td></tr>
+        <tr><td>category</td><td><span class="type-badge type-varchar">VARCHAR(50)</span></td><td>NOT NULL, DEFAULT 'sejour'</td><td>Catégorie : sejour, formule, experience, wellness</td></tr>
+        <tr><td>badge</td><td><span class="type-badge type-varchar">VARCHAR(50)</span></td><td>DEFAULT NULL</td><td>Badge : bestseller, exclusive, new, promo</td></tr>
+        <tr><td>img</td><td><span class="type-badge type-text">TEXT</span></td><td></td><td>Chemin de l'image (images/offre-XX.jpg)</td></tr>
+        <tr><td>diameter</td><td><span class="type-badge type-varchar">VARCHAR(100)</span></td><td></td><td>Durée du séjour</td></tr>
+        <tr><td>movement</td><td><span class="type-badge type-varchar">VARCHAR(100)</span></td><td></td><td>Type de voyageurs</td></tr>
+        <tr><td>power_info</td><td><span class="type-badge type-varchar">VARCHAR(200)</span></td><td></td><td>Formule de voyage</td></tr>
+        <tr><td>waterproof</td><td><span class="type-badge type-varchar">VARCHAR(100)</span></td><td></td><td>Standing / niveau de service</td></tr>
+        <tr><td>material</td><td><span class="type-badge type-varchar">VARCHAR(200)</span></td><td></td><td>Prestations incluses</td></tr>
+        <tr><td>stock</td><td><span class="type-badge type-int">INT</span></td><td>NOT NULL, DEFAULT 0</td><td>Nombre de places disponibles</td></tr>
+        <tr><td>is_new</td><td><span class="type-badge type-bool">TINYINT(1)</span></td><td>NOT NULL, DEFAULT 0</td><td>Nouveauté (0/1)</td></tr>
+        <tr><td>featured</td><td><span class="type-badge type-bool">TINYINT(1)</span></td><td>NOT NULL, DEFAULT 0</td><td>Mise en avant (0/1)</td></tr>
+        <tr><td>active</td><td><span class="type-badge type-bool">TINYINT(1)</span></td><td>NOT NULL, DEFAULT 1</td><td>Visible dans le catalogue (0/1)</td></tr>
+        <tr><td>description</td><td><span class="type-badge type-text">TEXT</span></td><td></td><td>Description détaillée</td></tr>
+        <tr><td>created_at</td><td><span class="type-badge type-date">DATETIME</span></td><td>DEFAULT CURRENT_TIMESTAMP</td><td>Date de création</td></tr>
+      </tbody>
+    </table>
+
+    <!-- TABLE: users -->
+    <table class="db-table">
+      <caption>
+        <span class="table-icon"><i class="bi bi-table"></i></span> users
+        <span class="table-engine">ENGINE=InnoDB</span>
+      </caption>
+      <thead>
+        <tr><th>Colonne</th><th>Type</th><th>Contraintes</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="pk-icon"><i class="bi bi-key"></i></span> id</td><td><span class="type-badge type-int">INT</span></td><td>PK, AUTO_INCREMENT</td><td>Identifiant unique</td></tr>
+        <tr><td>prenom</td><td><span class="type-badge type-varchar">VARCHAR(100)</span></td><td>NOT NULL</td><td>Prénom du membre</td></tr>
+        <tr><td>nom</td><td><span class="type-badge type-varchar">VARCHAR(100)</span></td><td>NOT NULL</td><td>Nom du membre</td></tr>
+        <tr><td>email</td><td><span class="type-badge type-varchar">VARCHAR(255)</span></td><td>NOT NULL, UNIQUE</td><td>Adresse e-mail</td></tr>
+        <tr><td>password_hash</td><td><span class="type-badge type-varchar">VARCHAR(255)</span></td><td>NOT NULL</td><td>Mot de passe haché (password_hash)</td></tr>
+        <tr><td>points</td><td><span class="type-badge type-int">INT</span></td><td>NOT NULL, DEFAULT 0</td><td>Points de fidélité</td></tr>
+        <tr><td>orders_count</td><td><span class="type-badge type-int">INT</span></td><td>NOT NULL, DEFAULT 0</td><td>Nombre de commandes passées</td></tr>
+        <tr><td>gifts</td><td><span class="type-badge type-int">INT</span></td><td>NOT NULL, DEFAULT 0</td><td>Cadeaux reçus</td></tr>
+        <tr><td>active</td><td><span class="type-badge type-bool">TINYINT(1)</span></td><td>NOT NULL, DEFAULT 1</td><td>Compte actif (0/1)</td></tr>
+        <tr><td>created_at</td><td><span class="type-badge type-date">DATETIME</span></td><td>DEFAULT CURRENT_TIMESTAMP</td><td>Date d'inscription</td></tr>
+      </tbody>
+    </table>
+
+    <!-- TABLE: cart -->
+    <table class="db-table">
+      <caption>
+        <span class="table-icon"><i class="bi bi-table"></i></span> cart
+        <span class="table-engine">ENGINE=InnoDB</span>
+      </caption>
+      <thead>
+        <tr><th>Colonne</th><th>Type</th><th>Contraintes</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="pk-icon"><i class="bi bi-key"></i></span> id</td><td><span class="type-badge type-int">INT</span></td><td>PK, AUTO_INCREMENT</td><td>Identifiant</td></tr>
+        <tr><td>session_id</td><td><span class="type-badge type-varchar">VARCHAR(128)</span></td><td>NOT NULL</td><td>Identifiant de session PHP</td></tr>
+        <tr><td><span class="fk-icon"><i class="bi bi-link-45deg"></i></span> user_id</td><td><span class="type-badge type-int">INT</span></td><td>FK → users(id) ON DELETE CASCADE</td><td>Lié au membre (NULL si anonyme)</td></tr>
+        <tr><td><span class="fk-icon"><i class="bi bi-link-45deg"></i></span> product_id</td><td><span class="type-badge type-int">INT</span></td><td>NOT NULL, FK → products(id) ON DELETE CASCADE</td><td>Produit dans le panier</td></tr>
+        <tr><td>qty</td><td><span class="type-badge type-int">INT</span></td><td>NOT NULL, DEFAULT 1</td><td>Quantité</td></tr>
+      </tbody>
+    </table>
+
+    <!-- TABLE: wishlist -->
+    <table class="db-table">
+      <caption>
+        <span class="table-icon"><i class="bi bi-table"></i></span> wishlist
+        <span class="table-engine">ENGINE=InnoDB</span>
+      </caption>
+      <thead>
+        <tr><th>Colonne</th><th>Type</th><th>Contraintes</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="pk-icon"><i class="bi bi-key"></i></span> id</td><td><span class="type-badge type-int">INT</span></td><td>PK, AUTO_INCREMENT</td><td>Identifiant</td></tr>
+        <tr><td>session_id</td><td><span class="type-badge type-varchar">VARCHAR(128)</span></td><td>NOT NULL</td><td>Identifiant de session PHP</td></tr>
+        <tr><td><span class="fk-icon"><i class="bi bi-link-45deg"></i></span> user_id</td><td><span class="type-badge type-int">INT</span></td><td>FK → users(id) ON DELETE CASCADE</td><td>Lié au membre (NULL si anonyme)</td></tr>
+        <tr><td><span class="fk-icon"><i class="bi bi-link-45deg"></i></span> product_id</td><td><span class="type-badge type-int">INT</span></td><td>NOT NULL, FK → products(id) ON DELETE CASCADE</td><td>Produit en favori</td></tr>
+      </tbody>
+    </table>
+
+    <!-- TABLE: orders -->
+    <table class="db-table">
+      <caption>
+        <span class="table-icon"><i class="bi bi-table"></i></span> orders
+        <span class="table-engine">ENGINE=InnoDB</span>
+      </caption>
+      <thead>
+        <tr><th>Colonne</th><th>Type</th><th>Contraintes</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="pk-icon"><i class="bi bi-key"></i></span> id</td><td><span class="type-badge type-int">INT</span></td><td>PK, AUTO_INCREMENT</td><td>N° commande</td></tr>
+        <tr><td><span class="fk-icon"><i class="bi bi-link-45deg"></i></span> user_id</td><td><span class="type-badge type-int">INT</span></td><td>FK → users(id) ON DELETE SET NULL</td><td>Membre (NULL si anonyme)</td></tr>
+        <tr><td>session_id</td><td><span class="type-badge type-varchar">VARCHAR(128)</span></td><td></td><td>Session de la commande</td></tr>
+        <tr><td>prenom, nom, email</td><td><span class="type-badge type-varchar">VARCHAR</span></td><td>NOT NULL</td><td>Coordonnées du client</td></tr>
+        <tr><td>adresse, ville, code_postal</td><td><span class="type-badge type-varchar">VARCHAR</span></td><td></td><td>Adresse de facturation</td></tr>
+        <tr><td>total</td><td><span class="type-badge type-decimal">DECIMAL(10,2)</span></td><td>NOT NULL, DEFAULT 0</td><td>Montant total en euros</td></tr>
+        <tr><td>points_earned</td><td><span class="type-badge type-int">INT</span></td><td>NOT NULL, DEFAULT 0</td><td>Points fidélité gagnés</td></tr>
+        <tr><td>created_at</td><td><span class="type-badge type-date">DATETIME</span></td><td>DEFAULT CURRENT_TIMESTAMP</td><td>Date de commande</td></tr>
+      </tbody>
+    </table>
+
+    <!-- TABLE: order_items -->
+    <table class="db-table">
+      <caption>
+        <span class="table-icon"><i class="bi bi-table"></i></span> order_items
+        <span class="table-engine">ENGINE=InnoDB</span>
+      </caption>
+      <thead>
+        <tr><th>Colonne</th><th>Type</th><th>Contraintes</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="pk-icon"><i class="bi bi-key"></i></span> id</td><td><span class="type-badge type-int">INT</span></td><td>PK, AUTO_INCREMENT</td><td>Identifiant</td></tr>
+        <tr><td><span class="fk-icon"><i class="bi bi-link-45deg"></i></span> order_id</td><td><span class="type-badge type-int">INT</span></td><td>NOT NULL, FK → orders(id) ON DELETE CASCADE</td><td>Commande parente</td></tr>
+        <tr><td>product_id</td><td><span class="type-badge type-int">INT</span></td><td>NOT NULL</td><td>ID du produit</td></tr>
+        <tr><td>product_name</td><td><span class="type-badge type-varchar">VARCHAR(200)</span></td><td>NOT NULL</td><td>Nom (dénormalisé)</td></tr>
+        <tr><td>qty</td><td><span class="type-badge type-int">INT</span></td><td>NOT NULL, DEFAULT 1</td><td>Quantité commandée</td></tr>
+        <tr><td>unit_price</td><td><span class="type-badge type-decimal">DECIMAL(10,2)</span></td><td>NOT NULL</td><td>Prix unitaire au moment de la commande</td></tr>
+      </tbody>
+    </table>
+
+    <!-- TABLE: newsletter + settings -->
+    <table class="db-table">
+      <caption>
+        <span class="table-icon"><i class="bi bi-table"></i></span> newsletter
+        <span class="table-engine">ENGINE=InnoDB</span>
+      </caption>
+      <thead><tr><th>Colonne</th><th>Type</th><th>Contraintes</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pk-icon"><i class="bi bi-key"></i></span> id</td><td><span class="type-badge type-int">INT</span></td><td>PK, AUTO_INCREMENT</td><td>Identifiant</td></tr>
+        <tr><td>email</td><td><span class="type-badge type-varchar">VARCHAR(255)</span></td><td>NOT NULL, UNIQUE</td><td>Adresse e-mail de l'abonné</td></tr>
+        <tr><td>created_at</td><td><span class="type-badge type-date">DATETIME</span></td><td>DEFAULT CURRENT_TIMESTAMP</td><td>Date d'inscription</td></tr>
+      </tbody>
+    </table>
+
+    <table class="db-table">
+      <caption>
+        <span class="table-icon"><i class="bi bi-table"></i></span> settings
+        <span class="table-engine">ENGINE=InnoDB</span>
+      </caption>
+      <thead><tr><th>Colonne</th><th>Type</th><th>Contraintes</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pk-icon"><i class="bi bi-key"></i></span> id</td><td><span class="type-badge type-int">INT</span></td><td>PK, AUTO_INCREMENT</td><td>Identifiant</td></tr>
+        <tr><td>session_id</td><td><span class="type-badge type-varchar">VARCHAR(128)</span></td><td>NOT NULL</td><td>Session PHP</td></tr>
+        <tr><td>setting_key</td><td><span class="type-badge type-varchar">VARCHAR(50)</span></td><td>NOT NULL</td><td>Clé du paramètre (ex : currency)</td></tr>
+        <tr><td>setting_value</td><td><span class="type-badge type-varchar">VARCHAR(255)</span></td><td></td><td>Valeur du paramètre (ex : EUR)</td></tr>
+      </tbody>
+    </table>
+
+    <div class="alert-box success mt-3">
+      <strong><i class="bi bi-check-circle me-1"></i> Données initiales</strong>
+      Le script SQL doit insérer les <strong>14 offres de voyage</strong> avec toutes leurs caractéristiques.
+      Les utilisateurs de test sont créés via le fichier <span class="text-mono">test.php</span> en utilisant
+      <span class="text-mono">password_hash()</span> pour sécuriser les mots de passe.
+    </div>
+  </div>
+</section>
+<!-- ============================================================
+     SECTION 5 : BASE DE DONNÉES
+============================================================ -->
+
+
+
+
+<!-- ============================================================
+     SECTION 6 : API RESTful
+============================================================ -->
+<section id="api" class="cdc-section" style="position:relative">
+  <span class="section-number" aria-hidden="true">06</span>
+  <div class="section-container">
+    <p class="section-eyebrow"><i class="bi bi-plug"></i> Section 06</p>
+    <h2 class="section-title">API <em>RESTful</em></h2>
+    <div class="gold-line"></div>
+    <p class="section-intro">
+      Toutes les interactions front-end ↔ back-end passent par une API unique accessible via
+      <span class="text-mono">index.php?route=api&action=NOM_ACTION</span>. <br> Les requêtes POST
+      envoient les données en JSON, les réponses sont systématiquement en JSON.
+    </p>
+
+    <div class="api-group">
+      <div class="api-group-title"><i class="bi bi-compass me-1"></i> Produits / Catalogue</div>
+      <div class="api-endpoint"><span class="api-method method-get">GET</span><span class="api-route">getProducts</span><span class="api-desc">Liste toutes les offres actives avec détails complets</span></div>
+      <div class="api-endpoint"><span class="api-method method-get">GET</span><span class="api-route">getProduct</span><span class="api-desc">Détails d'une offre par son ID</span></div>
+      <div class="api-endpoint"><span class="api-method method-post">POST</span><span class="api-route">createProduct</span><span class="api-desc">Créer une nouvelle offre (admin)</span></div>
+      <div class="api-endpoint"><span class="api-method method-post">POST</span><span class="api-route">updateProduct</span><span class="api-desc">Modifier une offre existante (admin)</span></div>
+      <div class="api-endpoint"><span class="api-method method-post">POST</span><span class="api-route">toggleProduct</span><span class="api-desc">Activer / désactiver une offre (admin)</span></div>
+      <div class="api-endpoint"><span class="api-method method-post">POST</span><span class="api-route">updateStock</span><span class="api-desc">Modifier le stock d'une offre (admin)</span></div>
+      <div class="api-endpoint"><span class="api-method method-post">POST</span><span class="api-route">deleteProduct</span><span class="api-desc">Supprimer définitivement une offre (admin)</span></div>
+      <div class="api-endpoint"><span class="api-method method-post">POST</span><span class="api-route">uploadImage</span><span class="api-desc">Upload d'image pour une offre (admin)</span></div>
+    </div>
+
+    <div class="api-group">
+      <div class="api-group-title"><i class="bi bi-bag me-1"></i> Panier</div>
+      <div class="api-endpoint"><span class="api-method method-get">GET</span><span class="api-route">getCart</span><span class="api-desc">Récupérer le panier actuel (session ou user)</span></div>
+      <div class="api-endpoint"><span class="api-method method-post">POST</span><span class="api-route">addToCart</span><span class="api-desc">Ajouter un produit au panier</span></div>
+      <div class="api-endpoint"><span class="api-method method-post">POST</span><span class="api-route">removeFromCart</span><span class="api-desc">Retirer un produit du panier</span></div>
+      <div class="api-endpoint"><span class="api-method method-post">POST</span><span class="api-route">updateCartQty</span><span class="api-desc">Modifier la quantité d'un article</span></div>
+      <div class="api-endpoint"><span class="api-method method-post">POST</span><span class="api-route">clearCart</span><span class="api-desc">Vider entièrement le panier</span></div>
+    </div>
+
+    <div class="api-group">
+      <div class="api-group-title"><i class="bi bi-heart me-1"></i> Favoris (Wishlist)</div>
+      <div class="api-endpoint"><span class="api-method method-get">GET</span><span class="api-route">getWishlist</span><span class="api-desc">Récupérer la liste des favoris avec détails produits (JOIN)</span></div>
+      <div class="api-endpoint"><span class="api-method method-post">POST</span><span class="api-route">toggleWishlist</span><span class="api-desc">Ajouter / retirer un favori (bascule)</span></div>
+    </div>
+
+    <div class="api-group">
+      <div class="api-group-title"><i class="bi bi-person me-1"></i> Authentification</div>
+      <div class="api-endpoint"><span class="api-method method-post">POST</span><span class="api-route">register</span><span class="api-desc">Inscription d'un nouveau membre</span></div>
+      <div class="api-endpoint"><span class="api-method method-post">POST</span><span class="api-route">login</span><span class="api-desc">Connexion (email + password_verify)</span></div>
+      <div class="api-endpoint"><span class="api-method method-post">POST</span><span class="api-route">logout</span><span class="api-desc">Déconnexion (destruction session user)</span></div>
+      <div class="api-endpoint"><span class="api-method method-get">GET</span><span class="api-route">checkSession</span><span class="api-desc">Vérifier si un utilisateur est connecté</span></div>
+    </div>
+
+    <div class="api-group">
+      <div class="api-group-title"><i class="bi bi-shield-lock me-1"></i> Administration</div>
+      <div class="api-endpoint"><span class="api-method method-post">POST</span><span class="api-route">adminLogin</span><span class="api-desc">Connexion administrateur</span></div>
+      <div class="api-endpoint"><span class="api-method method-post">POST</span><span class="api-route">adminLogout</span><span class="api-desc">Déconnexion administrateur</span></div>
+      <div class="api-endpoint"><span class="api-method method-get">GET</span><span class="api-route">checkAdmin</span><span class="api-desc">Vérifier le statut admin</span></div>
+      <div class="api-endpoint"><span class="api-method method-get">GET</span><span class="api-route">getMembers</span><span class="api-desc">Liste de tous les membres inscrits</span></div>
+      <div class="api-endpoint"><span class="api-method method-post">POST</span><span class="api-route">toggleMember</span><span class="api-desc">Activer / désactiver un compte membre</span></div>
+      <div class="api-endpoint"><span class="api-method method-post">POST</span><span class="api-route">updateMember</span><span class="api-desc">Modifier les infos d'un membre</span></div>
+      <div class="api-endpoint"><span class="api-method method-post">POST</span><span class="api-route">deleteMember</span><span class="api-desc">Supprimer un compte membre</span></div>
+      <div class="api-endpoint"><span class="api-method method-get">GET</span><span class="api-route">getAdminStats</span><span class="api-desc">Statistiques KPI du tableau de bord</span></div>
+    </div>
+
+    <div class="api-group">
+      <div class="api-group-title"><i class="bi bi-receipt me-1"></i> Commandes & Divers</div>
+      <div class="api-endpoint"><span class="api-method method-post">POST</span><span class="api-route">checkout</span><span class="api-desc">Finaliser une commande (créer order + order_items, vider panier, attribuer points)</span></div>
+      <div class="api-endpoint"><span class="api-method method-get">GET</span><span class="api-route">getOrders</span><span class="api-desc">Liste des commandes récentes (admin)</span></div>
+      <div class="api-endpoint"><span class="api-method method-post">POST</span><span class="api-route">subscribe</span><span class="api-desc">S'abonner à la newsletter</span></div>
+      <div class="api-endpoint"><span class="api-method method-post">POST</span><span class="api-route">unsubscribe</span><span class="api-desc">Se désabonner de la newsletter</span></div>
+      <div class="api-endpoint"><span class="api-method method-get">GET</span><span class="api-route">getSubscribers</span><span class="api-desc">Liste des abonnés newsletter (admin)</span></div>
+      <div class="api-endpoint"><span class="api-method method-post">POST</span><span class="api-route">setCurrency</span><span class="api-desc">Changer la devise d'affichage (EUR, USD, CHF)</span></div>
+      <div class="api-endpoint"><span class="api-method method-get">GET</span><span class="api-route">getCurrency</span><span class="api-desc">Récupérer la devise actuelle</span></div>
+    </div>
+  </div>
+</section>
+<!-- ============================================================
+     SECTION 6 : API RESTful
+============================================================ -->
+
+
+
+
+<!-- ============================================================
+     SECTION 7 : FRONT-OFFICE
+============================================================ -->
+<section id="front-office" class="cdc-section" style="position:relative">
+  <span class="section-number" aria-hidden="true">07</span>
+  <div class="section-container">
+    <p class="section-eyebrow"><i class="bi bi-shop"></i> Section 07</p>
+    <h2 class="section-title">Front-Office <em>client</em></h2>
+    <div class="gold-line"></div>
+    <p class="section-intro">
+      L'interface publique est une page unique <br> (SPA-like = au clic → modification du contenu uniquement ✔️) <br> composée de plusieurs sections
+      distinctes. <br> Chaque fonctionnalité doit être implémentée à l'identique.
+    </p>
+
+    <div class="card-grid card-grid-2">
+      <div class="cdc-card">
+        <div class="card-icon gold"><i class="bi bi-stars"></i></div>
+        <div class="card-title">Section Hero</div>
+        <div class="card-text">
+          En-tête immersive avec titre animé, statistiques clés (destinations, voyageurs, satisfaction),
+          logo animé avec anneaux rotatifs et particules CSS, boutons CTA vers le catalogue et les offres phares.
+        </div>
+      </div>
+      <div class="cdc-card">
+        <div class="card-icon blue"><i class="bi bi-speedometer"></i></div>
+        <div class="card-title">Barre de navigation</div>
+        <div class="card-text">
+          Navigation fixe : logo, liens (Accueil, Prestations, Stars, Club, Newsletter),
+          sélecteur de devises (€ / $ / CHF), menu utilisateur, recherche, compteur favoris avec badge,
+          compteur panier avec badge, horloge en temps réel.
+        </div>
+      </div>
+      <div class="cdc-card">
+        <div class="card-icon green"><i class="bi bi-text-left"></i></div>
+        <div class="card-title">Ruban défilant (Marquee)</div>
+        <div class="card-text">
+          Bandeau défilant en continu affichant les services clés de l'agence : destinations exclusives,
+          conciergerie 24h/24, vols privés, hôtels 5 étoiles, Club Évasion. Animation CSS infinie.
+        </div>
+      </div>
+      <div class="cdc-card">
+        <div class="card-icon purple"><i class="bi bi-search"></i></div>
+        <div class="card-title">Recherche & Filtres</div>
+        <div class="card-text">
+          Barre de recherche en temps réel, filtres par catégorie (Tous, Séjours, Formules, Expériences, Bien-être),
+          tri (À la une, Prix croissant/décroissant, A-Z, Nouveautés),
+          slider de prix (0 — 10 000 € par tranche de 200 €). <br> Compteur de résultats dynamique.
+        </div>
+      </div>
+      <div class="cdc-card">
+        <div class="card-icon orange"><i class="bi bi-grid"></i></div>
+        <div class="card-title">Catalogue (grille offres)</div>
+        <div class="card-text">
+          Grille responsive (4 colonnes XL, 3 LG, 2 SM, 1 XS). <br> Chaque carte affiche : image, badge,
+          bouton favori (cœur), marque, nom, référence, 3 spécifications (durée, voyageurs, standing),
+          prix converti, boutons « Ajouter au panier » et « Voir détails ». <br> Animation fade-in au scroll.
+        </div>
+      </div>
+      <div class="cdc-card">
+        <div class="card-icon red"><i class="bi bi-heart"></i></div>
+        <div class="card-title">Liste des favoris</div>
+        <div class="card-text">
+          Section masquée par défaut, affichée au clic sur le cœur de la navbar. <br> Affiche les cartes produits
+          identiques au catalogue. Toggle ajouter/retirer. <br> Bouton « Fermer la liste ». <br>
+          Les favoris sont stockés en BDD (table wishlist) via l'API.
+        </div>
+      </div>
+      <div class="cdc-card">
+        <div class="card-icon blue"><i class="bi bi-eye"></i></div>
+        <div class="card-title">Modale offre (détails)</div>
+        <div class="card-text">
+          Modale Bootstrap XL centrée : image grande, marque, nom, référence, prix, description,
+          grille de spécifications, sélecteur de quantité (+/−), stock restant,
+          boutons « Ajouter au panier » et « Ajouter aux favoris ».
+        </div>
+      </div>
+      <div class="cdc-card">
+        <div class="card-icon gold"><i class="bi bi-fire"></i></div>
+        <div class="card-title">Section « Nos séjours les plus populaires »</div>
+        <div class="card-text">
+          Sélection automatique des offres marquées <span class="text-mono">featured = true</span>.
+          Mêmes cartes que le catalogue. <br> Titre « Nos offres à la une ».
+        </div>
+      </div>
+      <div class="cdc-card">
+        <div class="card-icon green"><i class="bi bi-award"></i></div>
+        <div class="card-title">Section club fidélité</div>
+        <div class="card-text">
+          Affichage du niveau actuel (Bronze, Silver, Gold, Platinum), points, commandes, remise VIP,
+          cadeaux. Barre de progression vers le niveau suivant. <br> Cartes détaillant les avantages de chaque
+          niveau avec seuils en points.
+        </div>
+      </div>
+      <div class="cdc-card">
+        <div class="card-icon purple"><i class="bi bi-envelope"></i></div>
+        <div class="card-title">Newsletter</div>
+        <div class="card-text">
+          Formulaire d'inscription avec validation e-mail, inscription en BDD (table newsletter),
+          compteur d'abonnés, possibilité de se désabonner (croix). Message de confirmation/erreur
+          dynamique.
+        </div>
+      </div>
+      <div class="cdc-card">
+        <div class="card-icon gold"><i class="bi bi-bag"></i></div>
+        <div class="card-title">Panier (Offcanvas)</div>
+        <div class="card-text">
+          Panneau latéral droit (Bootstrap Offcanvas) : liste des articles avec image, nom, prix,
+          sélecteur de quantité, bouton supprimer. Sous-total, total, bouton « Vider le panier »,
+          bouton « Commander ». Données en BDD (table cart).
+        </div>
+      </div>
+      <div class="cdc-card">
+        <div class="card-icon blue"><i class="bi bi-credit-card"></i></div>
+        <div class="card-title">Checkout (commande)</div>
+        <div class="card-text">
+          Modale de commande avec formulaire (prénom, nom, e-mail, adresse, ville, code postal).
+          Pré-remplissage si connecté. Récapitulatif du panier. Validation → création commande en BDD
+          (tables orders + order_items), vidage panier, attribution points fidélité, modale de confirmation.
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--font-display);color:var(--ivory);font-size:1.3rem;margin-top:2.5rem;margin-bottom:1rem">
+      Fonctionnalités transversales
+    </h3>
+
+    <ul class="feature-list">
+      <li><strong class="text-gold">Sélecteur de devises</strong> <br> — Conversion EUR / USD / CHF avec taux fixes (1 EUR = 1.08 USD = 0.96 CHF). <br> Mise à jour de tous les prix en temps réel, préférence sauvegardée en BDD (table settings).</li>
+      <li><strong class="text-gold">Horloge en temps réel</strong> <br> — Affichée dans la navbar, mise à jour chaque seconde au format HH:MM:SS.</li>
+      <li><strong class="text-gold">Système de toasts</strong> <br> — Notifications éphémères (apparition/disparition animées) pour chaque action utilisateur <br> (ajout panier, favori, connexion, etc.).</li>
+      <li><strong class="text-gold">Animations fade-in</strong> <br> — Les éléments apparaissent progressivement au scroll via IntersectionObserver <br> (classe <span class="text-mono">.fade-in</span> → <span class="text-mono">.visible</span>).</li>
+      <li><strong class="text-gold">Bouton retour en haut</strong> <br> — Visible après scroll, remonte la page en douceur.</li>
+      <li><strong class="text-gold">Pied de page</strong> <br> — 5 colonnes : présentation agence + réseaux sociaux, liens offres, services, informations, aide. <br> Copyright dynamique. <br> Icônes de paiement (Visa, Mastercard, PayPal, Apple Pay).</li>
+    </ul>
+  </div>
+</section>
+<!-- ============================================================
+     SECTION 7 : FRONT-OFFICE
+============================================================ -->
+
+
+
+
+<!-- ============================================================
+     SECTION 8 : BACK-OFFICE
+============================================================ -->
+<section id="back-office" class="cdc-section" style="position:relative">
+  <span class="section-number" aria-hidden="true">08</span>
+  <div class="section-container">
+    <p class="section-eyebrow"><i class="bi bi-shield-lock"></i> Section 08</p>
+    <h2 class="section-title">Back-Office <em>administrateur</em></h2>
+    <div class="gold-line"></div>
+    <p class="section-intro">
+      Le tableau de bord administrateur est accessible via le bouton « A » dans la navbar. <br>
+      Il s'ouvre dans un panneau latéral plein écran (Bootstrap Offcanvas).
+    </p>
+
+    <div class="card-grid card-grid-2">
+      <div class="cdc-card">
+        <div class="card-icon blue"><i class="bi bi-graph-up"></i></div>
+        <div class="card-title">KPI en temps réel</div>
+        <div class="card-text">
+          Statistiques clés : nombre de membres, total des commandes, chiffre d'affaires, total des points
+          distribués, nombre d'abonnés newsletter. <br> Données récupérées via <span class="text-mono">getAdminStats</span>.
+        </div>
+      </div>
+      <div class="cdc-card">
+        <div class="card-icon gold"><i class="bi bi-bar-chart"></i></div>
+        <div class="card-title">Niveaux de fidélité</div>
+        <div class="card-text">
+          Répartition visuelle des membres par niveau : <br> Bronze (0-499), Silver (500-1999), <br>
+          Gold (2000-4999), Platinum (5000+). <br> Nombre de membres par niveau.
+        </div>
+      </div>
+      <div class="cdc-card">
+        <div class="card-icon green"><i class="bi bi-people"></i></div>
+        <div class="card-title">Gestion des membres</div>
+        <div class="card-text">
+          Tableau complet : nom, adresse mail, type, points, commandes, statut (actif/inactif). <br> Actions :
+          modifier (modale d'édition), activer/désactiver, supprimer (avec confirmation).
+          Barre de recherche par nom/adresse mail.
+        </div>
+      </div>
+      <div class="cdc-card">
+        <div class="card-icon purple"><i class="bi bi-compass"></i></div>
+        <div class="card-title">Gestion du catalogue</div>
+        <div class="card-text">
+          Tableau des offres : <br> photo, nom, catégorie, prix, stock, statut. <br> Actions : <br>
+          créer une offre (modale avec upload d'image), modifier, activer/désactiver,
+          modifier le stock, supprimer. <br> Barre de recherche.
+        </div>
+      </div>
+      <div class="cdc-card">
+        <div class="card-icon orange"><i class="bi bi-receipt"></i></div>
+        <div class="card-title">Commandes récentes</div>
+        <div class="card-text">
+          Tableau listant toutes les commandes : <br> numéro, client, adresse mail, date, montant, points attribués. <br>
+          Toutes sessions confondues.
+        </div>
+      </div>
+      <div class="cdc-card">
+        <div class="card-icon red"><i class="bi bi-clock"></i></div>
+        <div class="card-title">Horloge + déconnexion</div>
+        <div class="card-text">
+          En-tête du dashboard avec titre « MODE 83 — Tableau de bord », horloge temps réel,
+          bouton de déconnexion admin.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============================================================
+     SECTION 8 : BACK-OFFICE
+============================================================ -->
+
+
+
+
+<!-- ============================================================
+     SECTION 9 : AUTHENTIFICATION
+============================================================ -->
+<section id="auth" class="cdc-section" style="position:relative">
+  <span class="section-number" aria-hidden="true">09</span>
+  <div class="section-container">
+    <p class="section-eyebrow"><i class="bi bi-person-lock"></i> Section 09</p>
+    <h2 class="section-title">Authentification & <em>sessions</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="card-grid card-grid-2">
+      <div class="cdc-card">
+        <div class="card-icon green"><i class="bi bi-person-plus"></i></div>
+        <div class="card-title">Inscription</div>
+        <div class="card-text">
+          Modale avec formulaire : prénom, nom, adresse mail, mot de passe, confirmation mot de passe. <br>
+          Validations : champs requis, format e-mail, mots de passe identiques et ≥ 6 caractères. <br>
+          Hash du mot de passe avec <span class="text-mono">password_hash()</span> côté serveur. <br>
+          Détection des doublons e-mail.
+        </div>
+      </div>
+      <div class="cdc-card">
+        <div class="card-icon blue"><i class="bi bi-box-arrow-in-right"></i></div>
+        <div class="card-title">Connexion</div>
+        <div class="card-text">
+          Modale avec adresse mail + mot de passe. <br> Vérification via <span class="text-mono">password_verify()</span>. <br>
+          À la connexion : migration du panier et des favoris anonymes vers le compte utilisateur. <br>
+          Mise à jour de l'UI <br> (pilule utilisateur, menu dropdown avec initiale + prénom).
+        </div>
+      </div>
+      <div class="cdc-card">
+        <div class="card-icon gold"><i class="bi bi-box-arrow-right"></i></div>
+        <div class="card-title">Déconnexion</div>
+        <div class="card-text">
+          Suppression de l'identifiant utilisateur en session. <br> Le panier/favoris restent liés à la session. <br>
+          Réinitialisation de l'interface <br> (bouton « Se connecter », fidélité à zéro).
+        </div>
+      </div>
+      <div class="cdc-card">
+        <div class="card-icon red"><i class="bi bi-shield-lock"></i></div>
+        <div class="card-title">Gestion des sessions</div>
+        <div class="card-text">
+          Chaque visiteur dispose d'un <span class="text-mono">session_id</span> PHP. <br>
+          Les données (panier, favoris, devise) sont liées à cette session. <br>
+          À la connexion, les données de session sont migrées vers l'utilisateur. <br>
+          L'admin utilise une session séparée (<span class="text-mono">$_SESSION['admin']</span>).
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============================================================
+     SECTION 9 : AUTHENTIFICATION
+============================================================ -->
+
+
+
+
+<!-- ============================================================
+     SECTION 10 : PANIER & COMMANDES
+============================================================ -->
+<section id="panier" class="cdc-section" style="position:relative">
+  <span class="section-number" aria-hidden="true">10</span>
+  <div class="section-container">
+    <p class="section-eyebrow"><i class="bi bi-bag"></i> Section 10</p>
+    <h2 class="section-title">Panier & <em>commandes</em></h2>
+    <div class="gold-line"></div>
+
+    <h3 style="font-family:var(--font-display);color:var(--ivory);font-size:1.3rem;margin-bottom:1rem">
+      Cycle de vie d'une commande
+    </h3>
+
+    <div class="archi-flow">
+      <div class="archi-box client"><i class="bi bi-bag-plus"></i><br><strong>Ajout panier</strong><small>addToCart</small></div>
+      <span class="archi-arrow">→</span>
+      <div class="archi-box router"><i class="bi bi-pencil"></i><br><strong>Modification</strong><small>updateCartQty</small></div>
+      <span class="archi-arrow">→</span>
+      <div class="archi-box controller"><i class="bi bi-credit-card"></i><br><strong>Checkout</strong><small>Formulaire client</small></div>
+      <span class="archi-arrow">→</span>
+      <div class="archi-box model"><i class="bi bi-database-add"></i><br><strong>Commande BDD</strong><small>orders + order_items</small></div>
+      <span class="archi-arrow">→</span>
+      <div class="archi-box view"><i class="bi bi-trophy"></i><br><strong>Points fidélité</strong><small>+1pt / 10€</small></div>
+    </div>
+
+    <div class="alert-box important mt-3">
+      <strong><i class="bi bi-calculator me-1"></i> Calcul des points de fidélité</strong>
+      Le client gagne 1 point par tranche de 10 € dépensés (arrondi à l'inférieur). <br>
+      Les points sont ajoutés à son compte et le compteur de commandes est incrémenté de 1. <br>
+      Cela détermine son niveau de fidélité (Bronze → Silver → Gold → Platinum).
+    </div>
+  </div>
+</section>
+<!-- ============================================================
+     SECTION 10 : PANIER & COMMANDES
+============================================================ -->
+
+
+
+
+<!-- ============================================================
+     SECTION 11 : PROGRAMME DE FIDÉLITÉ
+============================================================ -->
+<section id="fidelite" class="cdc-section" style="position:relative">
+  <span class="section-number" aria-hidden="true">11</span>
+  <div class="section-container">
+    <p class="section-eyebrow"><i class="bi bi-award"></i> Section 11</p>
+    <h2 class="section-title">Programme de <em>fidélité</em></h2>
+    <div class="gold-line"></div>
+
+    <table class="recap-table">
+      <thead>
+        <tr><th>Niveau</th><th>Points requis</th><th>Remise</th><th>Avantages</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong style="color:#cd7f32">Bronze</strong></td>
+          <td>0 — 499 pts</td>
+          <td>0%</td>
+          <td>Accès conciergerie, 1 surclassement offert, early check-in garanti</td>
+        </tr>
+        <tr>
+          <td><strong style="color:#c0c0c0">Silver</strong></td>
+          <td>500 — 1 999 pts</td>
+          <td>5%</td>
+          <td>5% sur séjours, transfert aéroport offert, 1 nuit supplémentaire / an</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--gold)">Gold</strong></td>
+          <td>2 000 — 4 999 pts</td>
+          <td>10%</td>
+          <td>10% sur séjours, ventes privées, surclassement suite / an</td>
+        </tr>
+        <tr>
+          <td><strong style="color:#e5e4e2">Platinum</strong></td>
+          <td>5 000+ pts</td>
+          <td>15%</td>
+          <td>15% sur séjours, spa/excursion offerte, lounges VIP illimité</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<!-- ============================================================
+     SECTION 11 : PROGRAMME DE FIDÉLITÉ
+============================================================ -->
+
+
+
+
+<!-- ============================================================
+     SECTION 12 : CHARTE GRAPHIQUE
+============================================================ -->
+<section id="design" class="cdc-section" style="position:relative">
+  <span class="section-number" aria-hidden="true">12</span>
+  <div class="section-container">
+    <p class="section-eyebrow"><i class="bi bi-palette"></i> Section 12</p>
+    <h2 class="section-title">Charte <em>graphique</em></h2>
+    <div class="gold-line"></div>
+
+    <h3 style="font-family:var(--font-display);color:var(--ivory);font-size:1.1rem;margin-bottom:1rem">Palette de couleurs</h3>
+    <div class="card-grid card-grid-4 mb-4">
+      <div class="cdc-card" style="text-align:center;padding:1.25rem">
+        <div style="width:60px;height:60px;border-radius:50%;background:#0a0c10;border:2px solid rgba(200,165,90,0.2);margin:0 auto 0.75rem"></div>
+        <div class="card-title" style="font-size:1rem">#0a0c10</div>
+        <div class="card-text" style="font-size:1rem">Deep Background</div>
+      </div>
+      <div class="cdc-card" style="text-align:center;padding:1.25rem">
+        <div style="width:60px;height:60px;border-radius:50%;background:#c8a55a;margin:0 auto 0.75rem"></div>
+        <div class="card-title" style="font-size:1rem">#c8a55a</div>
+        <div class="card-text" style="font-size:1rem">Gold (accent principal)</div>
+      </div>
+      <div class="cdc-card" style="text-align:center;padding:1.25rem">
+        <div style="width:60px;height:60px;border-radius:50%;background:#f0ebe0;margin:0 auto 0.75rem"></div>
+        <div class="card-title" style="font-size:1rem">#f0ebe0</div>
+        <div class="card-text" style="font-size:1rem">Ivory (texte)</div>
+      </div>
+      <div class="cdc-card" style="text-align:center;padding:1.25rem">
+        <div style="width:60px;height:60px;border-radius:50%;background:#9ca3af;border:1px solid rgba(255,255,255,0.1);margin:0 auto 0.75rem"></div>
+        <div class="card-title" style="font-size:1rem">#9ca3af</div>
+        <div class="card-text" style="font-size:1rem">Silver (texte secondaire)</div>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--font-display);color:var(--ivory);font-size:1.1rem;margin-bottom:1rem">Typographies</h3>
+    <table class="recap-table">
+      <thead><tr><th>Usage</th><th>Police</th><th>Exemple</th></tr></thead>
+      <tbody>
+        <tr><td>Titres & display</td><td class="text-mono">Playfair Display</td><td style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--gold)">L'Art de l'évasion</td></tr>
+        <tr><td>Sous-titres & accents</td><td class="text-mono">Cormorant Garamond</td><td style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-style:italic;color:var(--ivory)">Voyage de luxe · Draguignan</td></tr>
+        <tr><td>Corps & UI</td><td class="text-mono">DM Sans</td><td style="font-family:'DM Sans',sans-serif;font-size:1rem;color:var(--silver)">Interface moderne et lisible</td></tr>
+      </tbody>
+    </table>
+
+    <div class="alert-box important mt-3">
+      <strong><i class="bi bi-palette me-1"></i> Identité visuelle</strong>
+      Le design doit être <strong>haut de gamme, luxueux et sobre</strong> — fond sombre (presque noir),
+      accents dorés, typographies élégantes. L'univers visuel est celui du voyage de prestige :
+      exclusivité, raffinement, sur-mesure. <br> Chaque élément contribue à l'expérience de luxe.
+    </div>
+  </div>
+</section>
+<!-- ============================================================
+     SECTION 12 : CHARTE GRAPHIQUE
+============================================================ -->
+
+
+
+
+<!-- ============================================================
+     SECTION 13 : SÉCURITÉ
+============================================================ -->
+<section id="securite" class="cdc-section" style="position:relative">
+  <span class="section-number" aria-hidden="true">13</span>
+  <div class="section-container">
+    <p class="section-eyebrow"><i class="bi bi-shield-check"></i> Section 13</p>
+    <h2 class="section-title">Sécurité</h2>
+    <div class="gold-line"></div>
+
+    <ul class="check-list">
+      <li style="font-size: 1.17rem;">Toutes les requêtes SQL utilisent <strong>PDO avec requêtes préparées</strong> (bindParam / execute) — zéro concaténation</li>
+      <li style="font-size: 1.17rem;">Les mots de passe sont hachés avec <strong>password_hash(PASSWORD_DEFAULT)</strong> et vérifiés avec <strong>password_verify()</strong></li>
+      <li style="font-size: 1.17rem;">Les données envoyées au client sont nettoyées avec <strong>htmlspecialchars()</strong> quand nécessaire</li>
+      <li style="font-size: 1.17rem;">Les sessions PHP utilisent des identifiants sécurisés (<strong>session_regenerate_id()</strong> à la connexion)</li>
+      <li style="font-size: 1.17rem;">Les entrées JSON reçues sont validées et castées côté serveur (<strong>intval, floatval, trim</strong>)</li>
+      <li style="font-size: 1.17rem;">Les uploads d'images sont validés (type MIME, taille, extension autorisée)</li>
+      <li style="font-size: 1.17rem;">La connexion admin utilise une session séparée pour éviter l'élévation de privilèges</li>
+      <li style="font-size: 1.17rem;">Les clés étrangères avec <strong>ON DELETE CASCADE / SET NULL</strong> garantissent l'intégrité référentielle</li>
+    </ul>
+
+    <div class="alert-box warning">
+      <strong><i class="bi bi-exclamation-triangle me-1"></i> Interdiction absolue</strong>
+      Aucune donnée sensible ne doit transiter en clair. <br> Jamais de mot de passe en clair dans le code. <br>
+      Jamais de requête SQL construite par concaténation de chaînes.
+    </div>
+  </div>
+</section>
+<!-- ============================================================
+     SECTION 13 : SÉCURITÉ
+============================================================ -->
+
+
+
+
+<!-- ============================================================
+     SECTION 14 : ACCESSIBILITÉ
+============================================================ -->
+<section id="accessibilite" class="cdc-section" style="position:relative">
+  <span class="section-number" aria-hidden="true">14</span>
+  <div class="section-container">
+    <p class="section-eyebrow"><i class="bi bi-universal-access"></i> Section 14</p>
+    <h2 class="section-title">Accessibilité <em>& SEO</em></h2>
+    <div class="gold-line"></div>
+
+    <ul class="check-list">
+      <li style="font-size: 1.17rem;">HTML5 sémantique : <span class="text-mono">&lt;header&gt;</span>, <span class="text-mono">&lt;nav&gt;</span>, <span class="text-mono">&lt;main&gt;</span>, <span class="text-mono">&lt;section&gt;</span>, <span class="text-mono">&lt;article&gt;</span>, <span class="text-mono">&lt;footer&gt;</span></li>
+      <li style="font-size: 1.17rem;">Attributs ARIA : <span class="text-mono">role</span>, <span class="text-mono">aria-label</span>, <span class="text-mono">aria-labelledby</span>, <span class="text-mono">aria-live</span>, <span class="text-mono">aria-modal</span>, <span class="text-mono">aria-pressed</span></li>
+      <li style="font-size: 1.17rem;">Attribut <span class="text-mono">alt</span> descriptif sur toutes les images</li>
+      <li style="font-size: 1.17rem;">Navigation au clavier fonctionnelle (tabulation, focus visible)</li>
+      <li style="font-size: 1.17rem;">Contrastes suffisants (texte sur fond sombre = haute lisibilité)</li>
+      <li style="font-size: 1.17rem;">Attribut <span class="text-mono">lang="fr"</span> sur la balise <span class="text-mono">&lt;html&gt;</span></li>
+      <li style="font-size: 1.17rem;">Meta viewport pour le responsive mobile</li>
+      <li style="font-size: 1.17rem;">Objectif : score Lighthouse ≥ 90 en Accessibilité, Performance, SEO</li>
+    </ul>
+  </div>
+</section>
+<!-- ============================================================
+     SECTION 14 : ACCESSIBILITÉ
+============================================================ -->
+
+
+
+
+<!-- ============================================================
+     SECTION 15 : CONTRAINTES
+============================================================ -->
+<section id="contraintes" class="cdc-section" style="position:relative">
+  <span class="section-number" aria-hidden="true">15</span>
+  <div class="section-container">
+    <p class="section-eyebrow"><i class="bi bi-exclamation-triangle"></i> Section 15</p>
+    <h2 class="section-title">Contraintes & <em>interdictions</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="card-grid card-grid-2">
+      <div class="cdc-card" style="border-color:rgba(107,203,119,0.15)">
+        <div class="card-title" style="color:var(--accent-green)"><i class="bi bi-check-circle me-1"></i> Obligatoire</div>
+        <ul class="check-list" style="margin-top:0.5rem">
+          <li style="font-size: 1.17rem;">Architecture MVC stricte <br> (séparation Model / View / Controller)</li>
+          <li style="font-size: 1.17rem;">PHP 8 avec PDO et requêtes préparées sécurisées</li>
+          <li style="font-size: 1.17rem;">MySQL InnoDB avec clés étrangères et contraintes</li>
+          <li style="font-size: 1.17rem;">Communication front/back exclusivement en JSON via fetch()</li>
+          <li style="font-size: 1.17rem;">Bootstrap 5.3.0 (CDN) pour le responsive et les composants</li>
+          <li style="font-size: 1.17rem;">Code commenté en français pour les débutants</li>
+          <li style="font-size: 1.17rem;">Compatible XAMPP (port configurable sur 90)</li>
+          <li style="font-size: 1.17rem;">Chemins dynamiques <br> (fonctionne quel que soit le dossier racine)</li>
+          <li style="font-size: 1.17rem;">Fichier test.php vérifiant la connexion et les tables</li>
+        </ul>
+      </div>
+      <div class="cdc-card" style="border-color:rgba(231,76,60,0.15)">
+        <div class="card-title" style="color:var(--accent-red)"><i class="bi bi-x-circle me-1"></i> Interdit</div>
+        <ul class="check-list cross-list" style="margin-top:0.5rem">
+          <li style="font-size: 1.17rem;">Utiliser localStorage, sessionStorage ou IndexedDB</li>
+          <li style="font-size: 1.17rem;">Utiliser un framework PHP (Laravel, Symfony…)</li>
+          <li style="font-size: 1.17rem;">Utiliser un framework JS (React, Vue, Angular…)</li>
+          <li style="font-size: 1.17rem;">Copier/coller du code depuis une source externe</li>
+          <li style="font-size: 1.17rem;">Simplifier ou supprimer des fonctionnalités</li>
+          <li style="font-size: 1.17rem;">Modifier le design <br> (couleurs, polices, mise en page)</li>
+          <li style="font-size: 1.17rem;">Omettre des commentaires pédagogiques</li>
+          <li style="font-size: 1.17rem;">Stocker des mots de passe en clair</li>
+          <li style="font-size: 1.17rem;">Utiliser des requêtes SQL non préparées</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============================================================
+     SECTION 15 : CONTRAINTES
+============================================================ -->
+
+
+
+
+<!-- ============================================================
+     SECTION 16 : LIVRABLES
+============================================================ -->
+<section id="livrables" class="cdc-section" style="position:relative">
+  <span class="section-number" aria-hidden="true">16</span>
+  <div class="section-container">
+    <p class="section-eyebrow"><i class="bi bi-box-seam"></i> Section 16</p>
+    <h2 class="section-title">Livrables <em>attendus</em></h2>
+    <div class="gold-line"></div>
+
+    <ul class="feature-list">
+      <li><strong class="text-gold">Dossier projet complet</strong> — L'intégralité des fichiers sources organisés selon l'arborescence MVC définie (config, controllers, models, views, public, routes, tests).</li>
+      <li><strong class="text-gold">Script SQL</strong> — Fichier <span class="text-mono">evasion_prestige.sql</span> contenant la création de la base, des 8 tables et l'insertion des 14 offres initiales.</li>
+      <li><strong class="text-gold">Fichier test.php</strong> — Script de vérification automatique : connexion PDO, existence des tables, comptage des données, création des utilisateurs de test.</li>
+      <li><strong class="text-gold">Documentation technique</strong> — Commentaires dans chaque fichier expliquant son rôle, chaque fonction, chaque requête SQL. Adapté aux débutants.</li>
+      <li><strong class="text-gold">Identifiants de test</strong> — Au minimum 3 comptes utilisateurs de test + 1 compte administrateur fonctionnels.</li>
+      <li><strong class="text-gold">Application fonctionnelle</strong> — L'application doit être opérationnelle dès l'extraction du ZIP et l'import SQL. Aucune configuration manuelle supplémentaire.</li>
+    </ul>
+
+    <div class="alert-box success mt-3">
+      <strong><i class="bi bi-trophy me-1"></i> Critères de réussite</strong>
+      Le design est <strong>strictement identique</strong> à la version front-end originale. Toutes les
+      fonctionnalités sont <strong>100% opérationnelles</strong>. Zéro localStorage — tout transite par
+      le serveur PHP/PDO. Le code est propre, commenté et maintenable. L'application est sécurisée.
+    </div>
+  </div>
+</section>
+<!-- ============================================================
+     SECTION 16 : LIVRABLES
+============================================================ -->
+
+
+
+
+<!-- ============================================================
+     SECTION 17 : INSTALLATION
+============================================================ -->
+<section id="installation" class="cdc-section" style="position:relative">
+  <span class="section-number" aria-hidden="true">17</span>
+  <div class="section-container">
+    <p class="section-eyebrow"><i class="bi bi-gear"></i> Section 17</p>
+    <h2 class="section-title">Installation <em>XAMPP</em></h2>
+    <div class="gold-line"></div>
+
+    <ul class="feature-list">
+      <li><strong class="text-gold">Étape 1</strong> — Extraire le dossier du projet dans <span class="text-mono">C:\xampp\htdocs\evasion-prestige-mvc\</span></li>
+      <li><strong class="text-gold">Étape 2</strong> — Ouvrir phpMyAdmin et importer le fichier <span class="text-mono">config/evasion_prestige.sql</span> pour créer la base de données et les tables.</li>
+      <li><strong class="text-gold">Étape 3</strong> — Configurer la connexion dans <span class="text-mono">config/database.php</span> : hôte, port, nom de la base, utilisateur, mot de passe.</li>
+      <li><strong class="text-gold">Étape 4</strong> — Lancer le test : accéder à <span class="text-mono">http://localhost:90/evasion-prestige-mvc/test.php</span> pour vérifier la connexion PDO, les tables et insérer les utilisateurs de test.</li>
+      <li><strong class="text-gold">Étape 5</strong> — Accéder à l'application : <span class="text-mono">http://localhost:90/evasion-prestige-mvc/</span></li>
+    </ul>
+
+    <h3 style="font-family:var(--font-display);color:var(--ivory);font-size:1.1rem;margin-top:2rem;margin-bottom:1rem">
+      Identifiants de test
+    </h3>
+
+    <table class="recap-table">
+      <thead><tr><th>Rôle</th><th>E-mail</th><th>Mot de passe</th></tr></thead>
+      <tbody>
+        <tr><td class="fw-700 text-gold">Administrateur</td><td class="text-mono">admin@evasion-prestige.fr</td><td class="text-mono">EvasionAdmin2025!</td></tr>
+        <tr><td>Client 1</td><td class="text-mono">ljc832016@gmail.com</td><td class="text-mono">Pythonman83@+</td></tr>
+        <tr><td>Client 2</td><td class="text-mono">raphael2026@gmail.com</td><td class="text-mono">RaphaelRichelieu2026!</td></tr>
+        <tr><td>Client 3</td><td class="text-mono">marie2126@gmail.com</td><td class="text-mono">MarieTrinti2026!</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<!-- ============================================================
+     SECTION 17 : INSTALLATION
+============================================================ -->
+
+
+
+
+<!-- ============================================================
+     CONCLUSION
+============================================================ -->
+<section id="conclusion" class="conclusion-section">
+  <div class="conclusion-inner">
+    <p class="section-eyebrow" style="justify-content:center"><i class="bi bi-star"></i> Conclusion</p>
+    <h2 class="section-title" style="text-align:center">
+      À vous de <em>jouer</em>
+    </h2>
+    <div style="width:50px;height:2px;background:var(--gold);margin:1.5rem auto;border-radius:2px"></div>
+
+    <div style="font-family:var(--font-serif);font-size:1.4rem;color:var(--ivory);line-height:2;text-align:left;max-width:800px;margin:0 auto">
+      <p>
+        Chers stagiaires,
+      </p>
+      <p class="mt-2">
+        Vous tenez entre vos mains bien plus qu'un simple cahier des charges. <br> C'est une <strong style="color:var(--gold)">feuille de route
+        complète</strong> vers la maîtrise du développement web full-stack — celle qui vous ouvrira les portes du
+        <strong style="color:var(--gold)">Titre Professionnel DWWM de niveau 5</strong>.
+      </p>
+      <p class="mt-2">
+        Vous avez déjà prouvé, avec votre version front-end en HTML/CSS/JavaScript et LocalStorage, que vous
+        savez construire une interface professionnelle, responsive et interactive. <br> Aujourd'hui, vous passez à
+        la vitesse supérieure : vous allez donner à cette application un <strong>cœur serveur</strong>, une
+        <strong>base de données relationnelle</strong>, une <strong>architecture logicielle</strong> reconnue
+        dans l'industrie, et une <strong>API sécurisée</strong>.
+      </p>
+      <p class="mt-2">
+        Ce projet est exigeant — et c'est précisément ce qui en fait sa valeur. <br> Chaque table SQL que vous
+        concevrez, chaque requête PDO que vous écrirez, chaque route API que vous implémenterez vous rapprochera
+        du niveau de compétence attendu par les employeurs. La rigueur du MVC, la sécurité des données, la
+        qualité du code commenté : tout cela fera de vous des développeurs capables de travailler en équipe
+        sur des projets réels.
+      </p>
+      <p class="mt-2">
+        Souvenez-vous : <em style="color:var(--gold)">aucune ligne de code ne vous est fournie</em>. <br> C'est votre autonomie, votre
+        persévérance et votre capacité à résoudre des problèmes qui seront évaluées. <br> Utilisez ce cahier des
+        charges comme votre boussole, mais c'est votre créativité technique qui tracera le chemin.
+      </p>
+      <p class="mt-2">
+        Je crois en vos capacités. Maintenant, <strong style="color:var(--gold)">codez</strong>.
+      </p>
+    </div>
+
+    <div class="signature">
+      <div class="signature-name">Jean-Claude Lugo</div>
+      <div class="signature-role">Formateur & Médiateur numérique</div>
+      <div class="signature-role" style="margin-top:0.15rem">MODE 83 — Centre de formation digitale · Draguignan</div>
+      <div class="signature-role" style="margin-top:0.15rem;font-style:italic">Année 2026 – 2027</div>
+    </div>
+  </div>
+</section>
+<!-- ============================================================
+     CONCLUSION
+============================================================ -->
+
+</main>
+</body>
+</html>
